@@ -31,6 +31,7 @@
   
   <script src="javascript/pass-show-hide.js"></script>
   <script src="javascript/login.js"></script>
+  <script src="javascript/dark-mode.js"></script>
 
 </body>
 </html>

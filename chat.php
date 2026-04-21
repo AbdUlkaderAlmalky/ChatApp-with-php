@@ -38,6 +38,7 @@
   </div>
 
   <script src="javascript/chat.js"></script>
+  <script src="javascript/dark-mode.js"></script>
 
 </body>
 </html>
