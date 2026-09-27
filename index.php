@@ -45,6 +45,7 @@
 
   <script src="javascript/pass-show-hide.js"></script>
   <script src="javascript/signup.js"></script>
+  <script src="javascript/dark-mode.js"></script>
 
 </body>
 </html>

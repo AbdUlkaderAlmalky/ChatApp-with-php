@@ -6,21 +6,101 @@
   text-decoration: none;
   font-family: 'Poppins', sans-serif;
 }
+
+/* CSS Variables for Light and Dark Mode */
+:root {
+  --bg-color: #f7f7f7;
+  --wrapper-bg: #fff;
+  --text-color: #000;
+  --text-secondary: #67676a;
+  --border-color: #e6e6e6;
+  --border-light: #f1f1f1;
+  --primary-color: #333;
+  --primary-text: #fff;
+  --error-bg: #f8d7da;
+  --error-border: #f5c6cb;
+  --error-text: #721c24;
+  --incoming-msg-bg: #fff;
+  --incoming-msg-text: #333;
+  --outgoing-msg-bg: #333;
+  --outgoing-msg-text: #fff;
+  --search-bg: #fff;
+  --search-text: #333;
+  --status-online: #468669;
+  --status-offline: #ccc;
+  --shadow-color: rgba(0,0,0,0.1);
+  --shadow-strong: rgba(0,0,0,0.5);
+  --chat-bg-shadow: rgb(0 0 0 / 5%);
+  --msg-shadow: rgb(0 0 0 / 8%);
+}
+
+[data-theme="dark"] {
+  --bg-color: #1a1a2e;
+  --wrapper-bg: #16213e;
+  --text-color: #eaeaea;
+  --text-secondary: #b0b0b0;
+  --border-color: #2d3748;
+  --border-light: #2d3748;
+  --primary-color: #0f3460;
+  --primary-text: #eaeaea;
+  --error-bg: #4a2c2f;
+  --error-border: #721c24;
+  --error-text: #ffb3b3;
+  --incoming-msg-bg: #0f3460;
+  --incoming-msg-text: #eaeaea;
+  --outgoing-msg-bg: #e94560;
+  --outgoing-msg-text: #fff;
+  --search-bg: #1a1a2e;
+  --search-text: #eaeaea;
+  --status-online: #4ade80;
+  --status-offline: #6b7280;
+  --shadow-color: rgba(0,0,0,0.3);
+  --shadow-strong: rgba(0,0,0,0.7);
+  --chat-bg-shadow: rgb(0 0 0 / 15%);
+  --msg-shadow: rgb(0 0 0 / 20%);
+}
+
 body{
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background: #f7f7f7;
+  background: var(--bg-color);
   padding: 0 10px;
+  transition: background 0.3s ease;
 }
 .wrapper{
-  background: #fff;
+  background: var(--wrapper-bg);
   max-width: 450px;
   width: 100%;
   border-radius: 16px;
-  box-shadow: 0 0 128px 0 rgba(0,0,0,0.1),
-              0 32px 64px -48px rgba(0,0,0,0.5);
+  box-shadow: 0 0 128px 0 var(--shadow-color),
+              0 32px 64px -48px var(--shadow-strong);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Dark Mode Toggle Button */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--primary-color);
+  color: var(--primary-text);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+.theme-toggle:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
 }
 
 /* Login & Signup Form CSS Start */
@@ -31,18 +111,19 @@ body{
   font-size: 25px;
   font-weight: 600;
   padding-bottom: 10px;
-  border-bottom: 1px solid #e6e6e6;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-color);
 }
 .form form{
   margin: 20px 0;
 }
 .form form .error-text{
-  color: #721c24;
+  color: var(--error-text);
   padding: 8px 10px;
   text-align: center;
   border-radius: 5px;
-  background: #f8d7da;
-  border: 1px solid #f5c6cb;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
   margin-bottom: 10px;
   display: none;
 }
@@ -63,6 +144,7 @@ body{
 }
 .form form .field label{
   margin-bottom: 2px;
+  color: var(--text-color);
 }
 .form form .input input{
   height: 40px;
@@ -70,10 +152,15 @@ body{
   font-size: 16px;
   padding: 0 10px;
   border-radius: 5px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--border-color);
+  background: var(--wrapper-bg);
+  color: var(--text-color);
 }
 .form form .field input{
   outline: none;
+  border: 1px solid var(--border-color);
+  background: var(--wrapper-bg);
+  color: var(--text-color);
 }
 .form form .image input{
   font-size: 17px;
@@ -83,7 +170,7 @@ body{
   border: none;
   color: #fff;
   font-size: 17px;
-  background: #333;
+  background: var(--primary-color);
   border-radius: 5px;
   cursor: pointer;
   margin-top: 13px;
@@ -97,7 +184,7 @@ body{
   transform: translateY(-50%);
 }
 .form form .field i.active::before{
-  color: #333;
+  color: var(--text-color);
   content: "\f070";
 }
 .form .link{
@@ -106,7 +193,7 @@ body{
   font-size: 17px;
 }
 .form .link a{
-  color: #333;
+  color: var(--text-color);
 }
 .form .link a:hover{
   text-decoration: underline;
@@ -122,7 +209,7 @@ body{
   display: flex;
   align-items: center;
   padding-bottom: 20px;
-  border-bottom: 1px solid #e6e6e6;
+  border-bottom: 1px solid var(--border-color);
   justify-content: space-between;
 }
 .wrapper img{
@@ -138,7 +225,7 @@ body{
   align-items: center;
 }
 :is(.users, .users-list) .content .details{
-  color: #000;
+  color: var(--text-color);
   margin-left: 20px;
 }
 :is(.users, .users-list) .details span{
@@ -147,8 +234,8 @@ body{
 }
 .users header .logout{
   display: block;
-  background: #333;
-  color: #fff;
+  background: var(--primary-color);
+  color: var(--primary-text);
   outline: none;
   border: none;
   padding: 7px 15px;
@@ -165,6 +252,7 @@ body{
 }
 .users .search .text{
   font-size: 18px;
+  color: var(--text-color);
 }
 .users .search input{
   position: absolute;
@@ -172,12 +260,14 @@ body{
   width: calc(100% - 50px);
   font-size: 16px;
   padding: 0 13px;
-  border: 1px solid #e6e6e6;
+  border: 1px solid var(--border-color);
   outline: none;
   border-radius: 5px 0 0 5px;
   opacity: 0;
   pointer-events: none;
   transition: all 0.2s ease;
+  background: var(--wrapper-bg);
+  color: var(--text-color);
 }
 .users .search input.show{
   opacity: 1;
@@ -191,15 +281,15 @@ body{
   font-size: 17px;
   cursor: pointer;
   border: none;
-  background: #fff;
-  color: #333;
+  background: var(--search-bg);
+  color: var(--search-text);
   outline: none;
   border-radius: 0 5px 5px 0;
   transition: all 0.2s ease;
 }
 .users .search button.active{
-  background: #333;
-  color: #fff;
+  background: var(--primary-color);
+  color: var(--primary-text);
 }
 .search button.active i::before{
   content: '\f00d';
@@ -215,7 +305,7 @@ body{
   padding-bottom: 10px;
   margin-bottom: 15px;
   padding-right: 15px;
-  border-bottom-color: #f1f1f1;
+  border-bottom-color: var(--border-light);
 }
 .users-list a:last-child{
   margin-bottom: 0px;
@@ -226,15 +316,15 @@ body{
   width: 40px;
 }
 .users-list a .details p{
-  color: #67676a;
+  color: var(--text-secondary);
 }
 .users-list a .status-dot{
   font-size: 12px;
-  color: #468669;
+  color: var(--status-online);
   padding-left: 10px;
 }
 .users-list a .status-dot.offline{
-  color: #ccc;
+  color: var(--status-offline);
 }
 
 /* Chat Area CSS Start */
@@ -244,7 +334,7 @@ body{
   padding: 18px 30px;
 }
 .chat-area header .back-icon{
-  color: #333;
+  color: var(--text-color);
   font-size: 18px;
 }
 .chat-area header img{
@@ -255,6 +345,7 @@ body{
 .chat-area header .details span{
   font-size: 17px;
   font-weight: 500;
+  color: var(--text-color);
 }
 .chat-box{
   position: relative;
@@ -262,9 +353,9 @@ body{
   max-height: 500px;
   overflow-y: auto;
   padding: 10px 30px 20px 30px;
-  background: #f7f7f7;
-  box-shadow: inset 0 32px 32px -32px rgb(0 0 0 / 5%),
-              inset 0 -32px 32px -32px rgb(0 0 0 / 5%);
+  background: var(--bg-color);
+  box-shadow: inset 0 32px 32px -32px var(--chat-bg-shadow),
+              inset 0 -32px 32px -32px var(--chat-bg-shadow);
 }
 .chat-box .text{
   position: absolute;
@@ -273,6 +364,7 @@ body{
   width: calc(100% - 50px);
   text-align: center;
   transform: translate(-50%, -50%);
+  color: var(--text-secondary);
 }
 .chat-box .chat{
   margin: 15px 0;
@@ -280,8 +372,8 @@ body{
 .chat-box .chat p{
   word-wrap: break-word;
   padding: 8px 16px;
-  box-shadow: 0 0 32px rgb(0 0 0 / 8%),
-              0rem 16px 16px -16px rgb(0 0 0 / 10%);
+  box-shadow: 0 0 32px var(--msg-shadow),
+              0rem 16px 16px -16px var(--msg-shadow);
 }
 .chat-box .outgoing{
   display: flex;
@@ -291,8 +383,8 @@ body{
   max-width: calc(100% - 130px);
 }
 .outgoing .details p{
-  background: #333;
-  color: #fff;
+  background: var(--outgoing-msg-bg);
+  color: var(--outgoing-msg-text);
   border-radius: 18px 18px 0 18px;
 }
 .chat-box .incoming{
@@ -309,30 +401,33 @@ body{
   max-width: calc(100% - 130px);
 }
 .incoming .details p{
-  background: #fff;
-  color: #333;
+  background: var(--incoming-msg-bg);
+  color: var(--incoming-msg-text);
   border-radius: 18px 18px 18px 0;
 }
 .typing-area{
   padding: 18px 30px;
   display: flex;
   justify-content: space-between;
+  background: var(--wrapper-bg);
 }
 .typing-area input{
   height: 45px;
   width: calc(100% - 58px);
   font-size: 16px;
   padding: 0 13px;
-  border: 1px solid #e6e6e6;
+  border: 1px solid var(--border-color);
   outline: none;
   border-radius: 5px 0 0 5px;
+  background: var(--wrapper-bg);
+  color: var(--text-color);
 }
 .typing-area button{
   color: #fff;
   width: 55px;
   border: none;
   outline: none;
-  background: #333;
+  background: var(--primary-color);
   font-size: 19px;
   cursor: pointer;
   opacity: 0.7;
